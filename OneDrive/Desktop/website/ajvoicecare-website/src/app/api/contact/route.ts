@@ -1,0 +1,35 @@
+import { NextResponse } from "next/server";
+import supabase from "@/lib/supabase";
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+
+    const { error } = await supabase.from("contacts").insert([
+      {
+        name: body.name,
+        email: body.email,
+        phone: body.phone,
+        message: body.message,
+      },
+    ]);
+
+    if (error) {
+      throw error;
+    }
+
+    return NextResponse.json({
+      success: true,
+    });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        success: false,
+        error,
+      },
+      {
+        status: 500,
+      },
+    );
+  }
+}
